@@ -14,6 +14,5 @@ profile.log
 .config/pi/*
 !.config/pi/settings.json
 
-.config/herdr/*.log
-.config/herdr/session.json
-.config/herdr/session-history.json
+.config/herdr/*
+!.config/herdr/config.toml
