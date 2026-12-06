@@ -23,6 +23,7 @@ font-feature = +ss09
 font-feature = +ss10
 font-size = 14
 font-variation = wght=300
+keybind = performable:super+c=copy_to_clipboard
 keybind = shift+enter=text:\x1b\r
 macos-titlebar-style = tabs
 macos-window-shadow = false
