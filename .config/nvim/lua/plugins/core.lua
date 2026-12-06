@@ -113,6 +113,7 @@ return {
   { 'elixir-editors/vim-elixir', event = 'VeryLazy' },
   { 'kchmck/vim-coffee-script', event = 'VeryLazy' },
   { 'machakann/vim-highlightedyank', event = 'VeryLazy' },
+  { 'mfussenegger/nvim-ansible' },
   { 'mracos/mermaid.vim', event = 'VeryLazy' },
   { 'rust-lang/rust.vim', event = 'VeryLazy' },
   { 'tmux-plugins/vim-tmux', event = 'VeryLazy' },
