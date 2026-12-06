@@ -1,9 +1,11 @@
 return {
   'saghen/blink.cmp',
-  branch = 'v1',
-  build = 'cargo +nightly build --release',
   event = 'InsertEnter',
+  build = function()
+    require('blink.cmp').build():pwait()
+  end,
   dependencies = {
+    'saghen/blink.lib',
     'fang2hou/blink-copilot',
     'folke/sidekick.nvim',
     'onsails/lspkind.nvim',
