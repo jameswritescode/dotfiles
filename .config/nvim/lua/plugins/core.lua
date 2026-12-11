@@ -93,9 +93,29 @@ return {
     },
   },
 
+  {
+    'christoomey/vim-tmux-navigator',
+    event = 'VeryLazy',
+    enabled = vim.env.TMUX ~= nil and vim.env.TMUX ~= '',
+  },
+
+  {
+    'baggiponte/rex-navigator.nvim',
+    event = 'VeryLazy',
+    main = 'rex-navigator',
+    config = function()
+      if
+        (vim.env.REX_SESSION or '') == '' and (vim.env.REX_BLOCK or '') ~= ''
+      then
+        vim.env.REX_SESSION = vim.env.REX_BLOCK
+      end
+
+      require('rex-navigator').setup()
+    end,
+  },
+
   { 'AndrewRadev/switch.vim', event = 'VeryLazy' },
   { 'c-brenn/phoenix.vim', event = 'VeryLazy' },
-  { 'christoomey/vim-tmux-navigator', event = 'VeryLazy' },
   { 'elixir-editors/vim-elixir', event = 'VeryLazy' },
   { 'kchmck/vim-coffee-script', event = 'VeryLazy' },
   { 'machakann/vim-highlightedyank', event = 'VeryLazy' },
