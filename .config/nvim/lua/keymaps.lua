@@ -1,9 +1,7 @@
 local dap = require('dap')
 local fzf = require('fzf-lua')
 local gitsigns = require('gitsigns')
-local harpoon = require('harpoon')
 
-local fzf_helpers = require('plugins.fzf-lua.helpers')
 local repl = require('repl')
 local run_file = require('run_file')
 
@@ -155,17 +153,6 @@ nmap('<leader>gr', gitsigns.reset_hunk, 'reset-hunk')
 vmap('<leader>gr', function()
   gitsigns.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') })
 end, 'reset-hunk')
-
---- harpoon
-nmap('<leader>ha', function()
-  harpoon:list():add()
-end, 'harpoon-add')
-
-nmap('<leader>hd', function()
-  harpoon:list():remove()
-end, 'harpoon-remove')
-
-nmap('<leader>hl', fzf_helpers.harpoon_list, 'harpoon-list')
 
 -- leap
 map({ 'n', 'x', 'o' }, 's', '<Plug>(leap)', 'leap')

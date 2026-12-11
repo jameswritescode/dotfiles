@@ -51,20 +51,6 @@ return {
     event = 'WinLeave',
   },
 
-  -- {
-  --   'rest-nvim/rest.nvim',
-  --   dependencies = { 'nvim-lua/plenary.nvim' },
-  --   event = 'VeryLazy',
-  --   ft = 'http',
-  -- },
-
-  {
-    'ThePrimeagen/harpoon',
-    branch = 'harpoon2',
-    dependencies = { 'nvim-lua/plenary.nvim' },
-    event = 'VeryLazy',
-  },
-
   {
     'stevearc/oil.nvim',
     config = true,
