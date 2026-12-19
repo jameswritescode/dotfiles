@@ -7,12 +7,47 @@
 
 local TERMINAL = 'com.superlogical.terminal'
 
--- Process names (no path) that get the keys. nvim calls Rex at a window edge
--- through rex-navigator.nvim.
-local passthrough = { nvim = true, fzf = true }
+-- Program names (no path) that get the keys. nvim calls Rex at a window edge
+-- through rex-navigator.nvim. A script that an interpreter runs goes by its
+-- file name without the extension: `node /path/bin/mdb.js` is `mdb`.
+local passthrough = { nvim = true, fzf = true, mdb = true }
 
+-- Programs that run the script named in their arguments.
+local interpreters = { node = true }
+
+local function basename(path)
+  return path:match('([^/]+)$')
+end
+
+local function script_name(path)
+  local name = basename(path)
+  return name and (name:match('^(.+)%.%w+$') or name)
+end
+
+-- Rex puts the script that an interpreter runs in `script`.
 local function handles_navigation(p)
-  return p ~= nil and passthrough[p.name] == true
+  if p == nil then
+    return false
+  end
+  return passthrough[p.name] == true
+    or (p.script ~= nil and passthrough[script_name(p.script)] == true)
+end
+
+-- The program a `ps` command line runs: argv[0], or the script when argv[0]
+-- is an interpreter. Options before the script are skipped. A path with a
+-- space in it is cut short, which fails closed.
+local function command_name(args)
+  local words = args:gmatch('%S+')
+  local name = basename(words() or '')
+  if not interpreters[name] then
+    return name
+  end
+  for word in words do
+    if word:sub(1, 1) ~= '-' then
+      return script_name(word)
+    end
+  end
+  return nil
 end
 
 -- Programs such as nvim and fzf use raw mode (ISIG cleared). A shell prompt
@@ -28,10 +63,22 @@ end
 -- `foreground` when the group leader has exited (seq 100 | fzf), so this
 -- does not depend on it.
 local function passthrough_in_foreground_group(anchor)
-  -- Explicit columns work on macOS and Linux; no shell or command-line args.
+  -- Explicit columns work on macOS and Linux. `args` comes last because it
+  -- has spaces; -ww stops ps from cutting it short.
   local result = rex.exec({
-    'ps', '-A',
-    '-o', 'pid=', '-o', 'pgid=', '-o', 'tpgid=', '-o', 'state=', '-o', 'comm=',
+    'ps',
+    '-A',
+    '-ww',
+    '-o',
+    'pid=',
+    '-o',
+    'pgid=',
+    '-o',
+    'tpgid=',
+    '-o',
+    'state=',
+    '-o',
+    'args=',
   }, { timeout = 0.5 })
   if not result or not result.ok or result.timed_out then
     return false
@@ -40,7 +87,7 @@ local function passthrough_in_foreground_group(anchor)
   local anchor_pid, foreground_group = tostring(anchor.pid), nil
   local matched_groups = {}
   for line in result.stdout:gmatch('[^\r\n]+') do
-    local pid, group, terminal_group, state, command =
+    local pid, group, terminal_group, state, args =
       line:match('^%s*(%d+)%s+(%d+)%s+(%-?%d+)%s+(%S+)%s+(.-)%s*$')
     if pid == anchor_pid then
       foreground_group = terminal_group
@@ -48,7 +95,7 @@ local function passthrough_in_foreground_group(anchor)
     if
       pid
       and not state:match('^[TXZtxz]')
-      and passthrough[command:match('([^/]+)$')]
+      and passthrough[command_name(args)]
     then
       matched_groups[group] = true
     end
@@ -129,7 +176,7 @@ local M = {}
 
 -- options.wrap: wrap focus at the window edge (default true).
 -- options.passthrough: list of process names that get the keys
---   (default { 'nvim', 'fzf' }).
+--   (default { 'nvim', 'fzf', 'mdb' }).
 function M.setup(options)
   options = options or {}
   local wrap = options.wrap ~= false
