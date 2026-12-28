@@ -2,7 +2,7 @@
 
 set -x
 
-setup/dotconfig.sh link git
+setup/dotconfig.sh link git || exit 1
 
 CUSTOMFILE="$HOME/.gitconfig_custom"
 
@@ -17,5 +17,9 @@ case "$1" in
     install_ubuntu)
         sudo add-apt-repository -y ppa:git-core/ppa
         sudo apt-get install -y git
+        ;;
+
+    install_infrastructure)
+        # Only the config above.
         ;;
 esac

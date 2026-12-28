@@ -10,11 +10,19 @@ touch "$CUSTOM_FILE"
 touch "$HOME/.df-omz-migration"
 
 install_standard() {
-    if [ -f "$HOME/.zshrc" ]; then
-        echo "There is already a .zshrc, sourcing from dotfiles."
-        echo "source $ZSHRC_PATH" >> "$DEST_PATH"
+    # Already linked. Appending here would write to the dotfiles' own .zshrc.
+    if [ "$DEST_PATH" -ef "$ZSHRC_PATH" ]; then
+        return 0
+    fi
+
+    if [ -f "$DEST_PATH" ]; then
+        if ! grep -qxF "source $ZSHRC_PATH" "$DEST_PATH"; then
+            echo "There is already a .zshrc, sourcing from dotfiles."
+            echo "source $ZSHRC_PATH" >> "$DEST_PATH"
+        fi
     else
         ln -s "$ZSHRC_PATH" "$DEST_PATH"
+        echo "linked $DEST_PATH"
     fi
 }
 

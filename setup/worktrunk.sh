@@ -1,7 +1,11 @@
 #!/bin/bash
 
+# shellcheck source=/dev/null
+source "${BASH_SOURCE%/*}/helpers/zsh_custom.sh"
+
 install_shell_integration() {
-    echo 'if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi' >> "$HOME/.zsh_custom"
+    # shellcheck disable=SC2016
+    add_to_zsh_custom 'if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi'
 }
 
 install_macos() {

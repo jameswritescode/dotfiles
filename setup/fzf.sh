@@ -2,8 +2,11 @@
 
 set -x
 
+# shellcheck source=/dev/null
+source "${BASH_SOURCE%/*}/helpers/zsh_custom.sh"
+
 install_shell_integration() {
-    echo "source <(fzf --zsh)" >> "$HOME/.zsh_custom"
+    add_to_zsh_custom "source <(fzf --zsh)"
 }
 
 case "$1" in
@@ -18,10 +21,17 @@ case "$1" in
 
         "$HOME/.fzf/install" --key-bindings --completion --no-update-rc
 
-        echo 'export PATH="$HOME/.fzf/bin:$PATH' >> "$HOME/.zsh_custom"
+        # shellcheck disable=SC2016
+        add_to_zsh_custom 'export PATH="$HOME/.fzf/bin:$PATH"'
         install_shell_integration
         ;;
 
+    install_infrastructure)
+        if command -v fzf >/dev/null; then
+            install_shell_integration
+        fi
+        ;;
+
     *)
-        echo "install_macos | install_ubuntu"
+        echo "install_macos | install_ubuntu | install_infrastructure"
 esac

@@ -1,8 +1,13 @@
 #!/bin/bash
 
+TPM_PATH="$HOME/.config/tmux/plugins/tpm"
+
 install_standard() {
-    setup/dotconfig.sh link tmux
-    git clone https://github.com/tmux-plugins/tpm "$HOME/.config/tmux/plugins/tpm"
+    setup/dotconfig.sh link tmux || exit 1
+
+    if [ ! -d "$TPM_PATH" ]; then
+        git clone https://github.com/tmux-plugins/tpm "$TPM_PATH" && echo "cloned $TPM_PATH"
+    fi
 }
 
 install_macos() {
@@ -22,5 +27,9 @@ case "$1" in
 
     install_macos)
         install_macos
+        ;;
+
+    install_infrastructure)
+        install_standard
         ;;
 esac
