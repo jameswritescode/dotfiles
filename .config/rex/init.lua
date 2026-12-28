@@ -7,3 +7,6 @@ end)
 if not ok then
   rex.log('warn', 'rex navigator not loaded: ' .. tostring(err))
 end
+
+-- Let Rex start mdb again after a restart without asking (Program Resume, OSC 7577).
+rex.set('resume.trust.mdb', { command = { 'mdb', '--resume', rex.match.uuid } })
