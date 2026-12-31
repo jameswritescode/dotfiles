@@ -55,14 +55,6 @@ gro() {
     git rebase "origin/$1"
 }
 
-jv() {
-    if [ $# -eq 0 ]; then
-        jira view $(__ticket_number)
-    else
-        jira view $*
-    fi
-}
-
 ls() {
     if [[ -n $(command -v eza) && ! $* =~ -A ]]; then
         eza -a $*

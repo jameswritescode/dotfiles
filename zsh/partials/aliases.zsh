@@ -75,9 +75,6 @@ alias gss="git stash show"
 alias gst="git status"
 alias gw="git worktree"
 
-# jira
-alias jo="jira browse"
-
 # jj
 alias jc="jj commit"
 alias jd="jj describe"
