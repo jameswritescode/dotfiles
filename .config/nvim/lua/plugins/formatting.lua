@@ -14,6 +14,7 @@ return {
         elixir = { 'mix' },
         eruby = { 'erb_format' },
         go = { 'gofmt', 'goimports' },
+        heex = { 'mix' },
         javascript = { 'prettier' },
         json = { 'jq' },
         lua = { 'stylua' },
@@ -37,7 +38,7 @@ return {
 
       lint.linters_by_ft = {
         bash = { 'shellcheck' },
-        elixir = { 'credo' },
+        elixir = { 'credo', 'dialyxir' },
         eruby = { 'erb_lint' },
         lua = { 'selene' },
         proto = { 'buf_lint' },
